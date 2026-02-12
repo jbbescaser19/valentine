@@ -1,0 +1,195 @@
+/* Import a romantic Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap");
+
+/* General body styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Dancing Script", cursive;
+  overflow: hidden; /* Prevent scrolling for full-screen effect */
+  background: linear-gradient(
+    45deg,
+    #ff9a9e,
+    #fecfef,
+    #ffecd2
+  ); /* Soft pink/red gradient */
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+}
+
+/* Front page styles */
+#front-page {
+  text-align: center;
+  z-index: 10;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+button {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.5rem;
+  padding: 1rem 2rem;
+  margin: 0 1rem;
+  border: none;
+  border-radius: 50px; /* Rounded buttons */
+  cursor: pointer;
+  transition: all 0.3s ease; /* Smooth hover effects */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#yes-btn {
+  background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+  color: white;
+  animation: glow 2s ease-in-out infinite alternate; /* Glowing effect */
+}
+
+#yes-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+#no-btn {
+  background: linear-gradient(45deg, #a8e6cf, #dcedc8);
+  color: #333;
+}
+
+#no-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Yes page styles */
+#yes-page {
+  text-align: center;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 1s ease; /* Fade transition */
+}
+
+#yes-page:not(.hidden) {
+  opacity: 1;
+}
+
+.message p {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 2s ease-in-out;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.gallery img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 3s ease-in-out;
+}
+
+/* Floating hearts animation */
+.hearts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Don't interfere with clicks */
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 2rem;
+  animation: float 6s linear infinite;
+}
+
+.heart:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+.heart:nth-child(2) {
+  left: 20%;
+  animation-delay: 1s;
+}
+.heart:nth-child(3) {
+  left: 30%;
+  animation-delay: 2s;
+}
+.heart:nth-child(4) {
+  left: 40%;
+  animation-delay: 3s;
+}
+.heart:nth-child(5) {
+  left: 50%;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px #ff6b6b;
+  }
+  to {
+    box-shadow:
+      0 0 20px #ff6b6b,
+      0 0 30px #ff6b6b;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hidden class for toggling pages */
+.hidden {
+  display: none;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+  button {
+    font-size: 1.2rem;
+    padding: 0.8rem 1.5rem;
+  }
+  .gallery img {
+    width: 150px;
+    height: 150px;
+  }
+  .message p {
+    font-size: 1.5rem;
+  }
+}
